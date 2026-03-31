@@ -24,7 +24,7 @@ background:#000;
 color:white;
 }
 
-/* NAVBAR */
+/* NAV */
 
 nav{
 display:flex;
@@ -61,22 +61,18 @@ font-size:55px;
 background:rgba(0,0,0,0.6);
 padding:20px;
 border-radius:10px;
-animation:fade 2s;
 }
 
 .hero p{
 margin-top:10px;
 }
 
-@keyframes fade{
-from{opacity:0}
-to{opacity:1}
-}
+/* BUTTON */
 
 .btn{
 display:inline-block;
-margin-top:20px;
-padding:14px 30px;
+margin-top:15px;
+padding:12px 30px;
 background:#ff0033;
 color:white;
 text-decoration:none;
@@ -90,7 +86,7 @@ padding:80px 10%;
 text-align:center;
 }
 
-.about, .contact, .insta{
+.about,.contact,.insta,.reviews{
 background:#111;
 }
 
@@ -106,11 +102,23 @@ margin-top:30px;
 .gallery img{
 width:100%;
 border-radius:10px;
-transition:0.4s;
 }
 
-.gallery img:hover{
-transform:scale(1.1);
+/* BEFORE AFTER */
+
+.slider img{
+width:300px;
+border-radius:10px;
+margin-top:20px;
+}
+
+/* REVIEWS */
+
+.review-box{
+background:#1a1a1a;
+padding:20px;
+margin:15px;
+border-radius:10px;
 }
 
 /* FORM */
@@ -147,7 +155,7 @@ text-align:center;
 <body>
 
 <nav>
-<h2>Brothers Tattoo</h2>
+<h2>Brothers Tattoo Studio</h2>
 <div>
 <a href="#">Home</a>
 <a href="#about">About</a>
@@ -160,67 +168,70 @@ text-align:center;
 <div class="hero">
 <div>
 <h1>Ink Your Story Forever</h1>
-<p>Brothers Tattoo Studio | Jajpur</p>
+<p>Brothers Tattoo Studio - Jajpur’s Premium Tattoo Hub</p>
+<p>Turn Your Story Into Permanent Art</p>
 <a class="btn" href="https://wa.me/919040626639">Book on WhatsApp</a>
 </div>
 </div>
 
 <section id="about" class="about">
-
 <h2>About Us</h2>
-
-<p>At Brothers Tattoo Studio, we don’t just create tattoos — we create emotions.  
-Every tattoo is a memory, a story, a part of your life that stays forever.</p>
-
+<p>We don’t just create tattoos — we create emotions and identity that stay forever.</p>
 </section>
 
 <section id="gallery">
-
 <h2>Our Work</h2>
-
 <div class="gallery">
-
 <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31">
 <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f">
 <img src="https://images.unsplash.com/photo-1603575448364-0cce0e3a25e5">
+</div>
+</section>
 
+<section>
+<h2>Before / After Transformation</h2>
+<div class="slider">
+<img id="beforeAfter" src="https://images.unsplash.com/photo-1596704017254-9b121068fb31">
+</div>
+</section>
+
+<section class="reviews">
+<h2>Customer Reviews ⭐⭐⭐⭐⭐</h2>
+
+<div class="review-box">
+<p>“Best tattoo studio in Jajpur. Clean & professional work.”</p>
+</div>
+
+<div class="review-box">
+<p>“Amazing design and friendly artist. Highly recommended!”</p>
+</div>
+
+<div class="review-box">
+<p>“Very hygienic and premium experience.”</p>
 </div>
 
 </section>
 
 <section class="insta">
-
 <h2>Follow Our Work</h2>
-
-<p>Check latest tattoos on Instagram</p>
-
 <a class="btn" href="https://instagram.com/" target="_blank">View Instagram</a>
-
 </section>
 
 <section id="book">
-
 <h2>Book Your Tattoo</h2>
 
 <form onsubmit="sendToWhatsApp(event)">
-
 <input type="text" id="name" placeholder="Your Name" required>
 <input type="tel" id="phone" placeholder="Phone Number" required>
-
 <br>
-
 <textarea id="idea" placeholder="Describe your tattoo idea"></textarea>
-
 <br>
-
 <button type="submit">Book Now</button>
-
 </form>
 
 </section>
 
 <section id="contact" class="contact">
-
 <h2>Visit Our Studio</h2>
 
 <iframe 
@@ -235,28 +246,39 @@ width="100%" height="300" style="border:0;border-radius:10px;">
 </section>
 
 <footer>
-
-<p>© 2026 Brothers Tattoo Studio | Jajpur</p>
-
+<p>© 2026 Brothers Tattoo Studio | All Rights Reserved</p>
 </footer>
 
 <script>
 
-function sendToWhatsApp(e){
+/* WhatsApp Booking */
 
+function sendToWhatsApp(e){
 e.preventDefault();
 
 let name=document.getElementById("name").value;
 let phone=document.getElementById("phone").value;
 let idea=document.getElementById("idea").value;
 
-let message=`Hello, I want a tattoo.%0AName: ${name}%0APhone: ${phone}%0AIdea: ${idea}`;
+let msg=`Hello, I want a tattoo.%0AName: ${name}%0APhone: ${phone}%0AIdea: ${idea}`;
 
-let url="https://wa.me/919040626639?text="+message;
-
-window.open(url,'_blank');
-
+window.open("https://wa.me/919040626639?text="+msg,'_blank');
 }
+
+/* Before After Slider */
+
+let imgs=[
+"https://images.unsplash.com/photo-1596704017254-9b121068fb31",
+"https://images.unsplash.com/photo-1580618672591-eb180b1a973f"
+];
+
+let i=0;
+
+setInterval(()=>{
+i++;
+if(i>=imgs.length){i=0;}
+document.getElementById("beforeAfter").src=imgs[i];
+},2500);
 
 </script>
 
